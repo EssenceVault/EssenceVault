@@ -24,14 +24,14 @@
       font-family: "Montserrat", sans-serif;
     }
 
-    body {
+    html, body {
       background-color: var(--bg);
       color: var(--ink);
       min-height: 100vh;
+      opacity: 1;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Franja de anuncios placeholder superior */
     .promo-ticker {
       background-color: var(--surface);
       color: var(--ink);
@@ -45,7 +45,6 @@
       transition: opacity 0.25s ease;
     }
 
-    /* Barra de bienvenida */
     .announcement-bar {
       background-color: var(--ink);
       color: #f7f5f2;
@@ -57,13 +56,11 @@
       text-transform: uppercase;
     }
 
-    /* Header editorial */
     .header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background-color: rgba(247, 245, 242, 0.94);
-      backdrop-filter: blur(10px);
+      background-color: rgba(247, 245, 242, 0.96);
       border-bottom: 1px solid var(--line);
       padding: 16px 32px;
       display: grid;
@@ -129,4 +126,38 @@
 
     .search-field::placeholder {
       color: var(--muted);
-      letter-spacing: 0.
+      letter-spacing: 0.06em;
+    }
+
+    .search-field:focus {
+      width: 210px;
+    }
+
+    .profile-trigger {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: var(--ink);
+      color: #f7f5f2;
+      border: none;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.2s ease;
+    }
+
+    .profile-trigger:hover {
+      opacity: 0.8;
+    }
+
+    .options-menu {
+      position: absolute;
+      right: 0;
+      top: 42px;
+      width: 210px;
+      background-color: var(--card);
+      border: 1px solid var(--ink);
