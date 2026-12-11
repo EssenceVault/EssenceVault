@@ -3,396 +3,143 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Checkout — Essence Vault</title>
+  <title>Checkout — ESSENCE VAULT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Montserrat", sans-serif;
-    }
+    :root { --bg: #ffffff; --surface: #f4f2ee; --ink: #141414; --muted: #76726b; --line: #e5e2dc; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Montserrat", sans-serif; }
 
-    body {
-      background-color: #ffffff;
-      color: #000000;
+    html, body {
+      background-color: var(--bg);
+      color: var(--ink);
       min-height: 100vh;
-      animation: fadeInPage 0.35s ease;
+      opacity: 1;
+      transition: opacity 0.28s ease;
     }
 
-    @keyframes fadeInPage {
-      from { opacity: 0.3; }
-      to { opacity: 1; }
+    body.page-leaving { opacity: 0; }
+
+    .fade-in-view {
+      opacity: 0;
+      transform: translateY(8px);
+      animation: viewIn 0.42s ease forwards;
     }
 
-    .topbar {
-      background-color: #cfd5dc;
-      padding: 8px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    @keyframes viewIn { to { opacity: 1; transform: translateY(0); } }
 
-    .brand {
-      color: #7c848d;
-      font-size: 1.05rem;
-      font-weight: 800;
-      text-decoration: none;
-      line-height: 1;
-    }
+    .header { border-bottom: 1px solid var(--line); padding: 15px 36px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { color: var(--ink); font-size: 1.05rem; font-weight: 600; letter-spacing: 0.34em; text-transform: uppercase; text-decoration: none; }
+    .nav-link { color: var(--ink); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; }
 
-    .back-btn {
-      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
-      color: #000000;
-      border: 3px solid #000000;
-      border-radius: 999px;
-      padding: 5px 14px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      text-decoration: none;
-    }
+    .checkout-wrap { max-width: 1120px; margin: 44px auto; padding: 0 36px 80px; display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 40px; align-items: start; }
+    .section-title { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; padding-bottom: 12px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .field input, .field select { width: 100%; height: 42px; background-color: #ffffff; border: 1px solid var(--line); padding: 0 12px; font-size: 0.8rem; color: var(--ink); outline: none; }
+    .field input:focus, .field select:focus { border-color: var(--ink); }
 
-    .wrap {
-      max-width: 980px;
-      margin: 22px auto;
-      padding: 0 14px 48px;
-    }
+    .transfer-panel { background-color: var(--surface); border: 1px solid var(--line); padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .transfer-btn { background-color: var(--ink); color: #ffffff; border: 1px solid var(--ink); padding: 10px 14px; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
 
-    .page-title {
-      font-size: 1.5rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
+    .discount-toggle { width: 100%; background: transparent; color: var(--ink); border: 1px solid var(--ink); padding: 11px 14px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; margin-bottom: 12px; }
+    .discount-drawer { display: none; border: 1px solid var(--line); padding: 14px; margin-bottom: 14px; }
+    .discount-drawer.open { display: block; }
+    .apply-btn { width: 100%; background-color: var(--ink); color: #ffffff; border: none; padding: 10px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+    .discount-msg { font-size: 0.72rem; font-weight: 600; margin-top: 8px; }
 
-    .panel {
-      background: linear-gradient(180deg, #9aa3b0 0%, #59606b 100%);
-      border-radius: 34px;
-      padding: 22px;
-    }
+    .submit-order { width: 100%; background-color: var(--ink); color: #ffffff; border: 1px solid var(--ink); padding: 15px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; }
+    .summary-card { border: 1px solid var(--line); padding: 24px; }
+    .summary-line { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; }
+    .summary-line strong { color: var(--ink); }
+    .summary-final { display: flex; justify-content: space-between; font-size: 0.95rem; font-weight: 700; text-transform: uppercase; padding-top: 14px; margin-top: 14px; border-top: 1px solid var(--line); }
 
-    .checkout-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    .card {
-      background-color: #ffffff;
-      border: 4px solid #000000;
-      border-radius: 26px;
-      padding: 20px;
-    }
-
-    .card h2 {
-      font-size: 1.12rem;
-      font-weight: 800;
-      margin-bottom: 14px;
-    }
-
-    .two-cols {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .field {
-      margin-bottom: 12px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .field input,
-    .field select {
-      width: 100%;
-      height: 38px;
-      border: 2.5px solid #000000;
-      border-radius: 12px;
-      padding: 0 12px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      background-color: #ffffff;
-    }
-
-    .transfer-option {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background-color: #f3f4f6;
-      border: 2.5px solid #000000;
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-    }
-
-    .transfer-btn {
-      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
-      color: #000000;
-      border: 2.5px solid #000000;
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.15s ease;
-    }
-
-    .transfer-btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .discount-btn {
-      width: 100%;
-      background: linear-gradient(180deg, #fce055 0%, #eab308 100%);
-      color: #000000;
-      border: 3px solid #000000;
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      cursor: pointer;
-      margin-top: 4px;
-      transition: transform 0.15s ease;
-    }
-
-    .discount-btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .discount-box {
-      display: none;
-      margin-top: 10px;
-      padding: 10px;
-      background-color: #f3f4f6;
-      border: 2px solid #000000;
-      border-radius: 14px;
-    }
-
-    .discount-box.open {
-      display: block;
-    }
-
-    .discount-status {
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-top: 6px;
-    }
-
-    .calc-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.9rem;
-      margin-bottom: 9px;
-    }
-
-    .total-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 1.2rem;
-      font-weight: 900;
-      padding-top: 10px;
-      margin-top: 10px;
-      border-top: 2.5px solid #000000;
-    }
-
-    .finish-btn {
-      margin-top: 14px;
-      width: 100%;
-      background: linear-gradient(180deg, #4ade80 0%, #15803d 100%);
-      color: #000000;
-      border: 3px solid #000000;
-      border-radius: 999px;
-      padding: 10px 14px;
-      font-size: 0.96rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .confirm-msg {
-      margin-top: 10px;
-      font-size: 0.86rem;
-      font-weight: 800;
-      color: #dc2626;
-      text-align: center;
-    }
-
-    /* Pantalla de carga con puntos suspensivos animados */
-    .loading-overlay {
+    .loading-screen {
       position: fixed;
       inset: 0;
-      background-color: rgba(17, 19, 23, 0.92);
+      background-color: var(--ink);
       color: #ffffff;
-      display: none;
+      display: flex;
       align-items: center;
       justify-content: center;
-      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
       z-index: 200;
-      padding: 20px;
-      text-align: center;
     }
 
-    .loading-overlay.open {
-      display: flex;
-      animation: fadeInPage 0.25s ease;
-    }
+    .loading-screen.open { opacity: 1; pointer-events: auto; }
+    .loading-label { font-size: clamp(1rem, 2.8vw, 1.45rem); font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+    .loading-dots { display: inline-block; width: 32px; text-align: left; }
 
-    .loading-text {
-      font-size: clamp(1.3rem, 3.5vw, 2rem);
-      font-weight: 800;
-      letter-spacing: 0.4px;
-    }
-
-    .loading-dots {
-      display: inline-block;
-      width: 36px;
-      text-align: left;
-    }
-
-    @media (max-width: 760px) {
-      .checkout-grid,
-      .two-cols {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 780px) {
+      .checkout-wrap, .two-cols { grid-template-columns: 1fr; }
+      .checkout-wrap { padding: 0 18px 60px; }
     }
   </style>
 </head>
 <body>
-
-  <header class="topbar">
-    <a href="index.html" class="brand">ESSENCE<br />VAULT</a>
-    <a href="carrito.html" class="back-btn">&larr; Volver a Mi carrito 🛒</a>
+  <header class="header fade-in-view">
+    <a href="carrito.html" class="nav-link">&larr; Mi carrito</a>
+    <a href="index.html" class="brand">ESSENCE VAULT</a>
+    <a href="pedidos.html" class="nav-link">Pedidos</a>
   </header>
 
-  <main class="wrap">
-    <h1 class="page-title">Finalizar Compra</h1>
-    <div class="panel">
-      <div class="checkout-grid">
-        <form id="checkoutForm" class="card">
-          <h2>Información personal y envío</h2>
-
-          <div class="field">
-            <label for="fullName">Nombre completo</label>
-            <input id="fullName" type="text" required placeholder="Tu nombre completo" />
-          </div>
-
-          <div class="field">
-            <label for="email">Correo electrónico</label>
-            <input id="email" type="email" required placeholder="correo@ejemplo.com" />
-          </div>
-
-          <div class="field">
-            <label for="phone">Teléfono</label>
-            <input id="phone" type="tel" required placeholder="55 0000 0000" />
-          </div>
-
-          <div class="field">
-            <label for="address">Dirección de entrega</label>
-            <input id="address" type="text" required placeholder="Calle, número, colonia" />
-          </div>
-
-          <div class="two-cols">
-            <div class="field">
-              <label for="postalCode">Código postal</label>
-              <input id="postalCode" type="text" required placeholder="Ej. 54000" />
-            </div>
-            <div class="field">
-              <label for="city">Ciudad</label>
-              <input id="city" type="text" required placeholder="Ej. Tlalnepantla" />
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="shippingType">Tipo de envío</label>
-            <select id="shippingType">
-              <option value="standard" data-cost="90">Envío Estándar ($90 MXN)</option>
-              <option value="express" data-cost="150">Envío Express ($150 MXN)</option>
-            </select>
-          </div>
-
-          <div class="transfer-option">
-            <div>
-              <strong style="font-size:0.88rem;">Pago por Transferencia</strong>
-              <div style="font-size:0.78rem; color:#4b5563;">Modo prueba activo</div>
-            </div>
-            <button type="button" id="transferPayBtn" class="transfer-btn">
-              Pagar por Transferencia
-            </button>
-          </div>
-
-          <button type="button" id="toggleDiscountBtn" class="discount-btn">
-            Usar Código de Descuento🏷️
-          </button>
-
-          <div id="discountBox" class="discount-box">
-            <div class="field" style="margin-bottom:6px;">
-              <label for="discountCode">Ingresa tu código</label>
-              <input id="discountCode" type="text" placeholder="Ej. dilMDkH4Ae" />
-            </div>
-            <button type="button" id="applyDiscountBtn" class="discount-btn" style="margin-top:4px;">
-              Aplicar código
-            </button>
-            <div id="discountStatus" class="discount-status"></div>
-          </div>
-
-          <button type="submit" class="finish-btn">Completar pedido</button>
-          <div id="confirmMsg" class="confirm-msg"></div>
-        </form>
-
-        <aside class="card">
-          <h2>Resumen de pago</h2>
-          <div id="itemsSummary" style="margin-bottom: 12px; font-size: 0.86rem; color: #374151;"></div>
-
-          <div class="calc-row">
-            <span>Cantidad de prendas:</span>
-            <strong id="sumQty">0</strong>
-          </div>
-          <div class="calc-row">
-            <span>Subtotal prendas:</span>
-            <strong id="sumSubtotal">$0 MXN</strong>
-          </div>
-          <div class="calc-row">
-            <span>Descuento:</span>
-            <strong id="sumDiscount">-$0 MXN</strong>
-          </div>
-          <div class="calc-row">
-            <span>Envío:</span>
-            <strong id="sumShipping">$90 MXN</strong>
-          </div>
-          <div class="total-row">
-            <span>Precio final:</span>
-            <span id="sumTotal">$0 MXN</span>
-          </div>
-        </aside>
+  <main class="checkout-wrap fade-in-view">
+    <form id="checkoutForm">
+      <h1 class="section-title">Información de envío y pago</h1>
+      <div class="field"><label for="fullName">Nombre completo</label><input id="fullName" type="text" required placeholder="Nombre y apellidos" /></div>
+      <div class="two-cols">
+        <div class="field"><label for="email">Correo electrónico</label><input id="email" type="email" required placeholder="correo@ejemplo.com" /></div>
+        <div class="field"><label for="phone">Teléfono</label><input id="phone" type="tel" required placeholder="55 0000 0000" /></div>
       </div>
-    </div>
+      <div class="field"><label for="address">Dirección</label><input id="address" type="text" required placeholder="Calle, número, colonia" /></div>
+      <div class="two-cols">
+        <div class="field"><label for="postalCode">Código postal</label><input id="postalCode" type="text" required placeholder="54000" /></div>
+        <div class="field"><label for="city">Ciudad</label><input id="city" type="text" required placeholder="Ciudad / Municipio" /></div>
+      </div>
+      <div class="field">
+        <label for="shippingType">Método de envío</label>
+        <select id="shippingType">
+          <option value="standard" data-cost="90">Envío Estándar — $90 MXN</option>
+          <option value="express" data-cost="150">Envío Express — $150 MXN</option>
+        </select>
+      </div>
+      <div class="transfer-panel">
+        <div>
+          <div style="font-size:0.74rem; font-weight:700; text-transform:uppercase;">Transferencia</div>
+          <div style="font-size:0.68rem; color:var(--muted);">Prueba automática activa</div>
+        </div>
+        <button type="button" id="transferPayBtn" class="transfer-btn">Pagar por Transferencia</button>
+      </div>
+      <button type="button" id="toggleDiscountBtn" class="discount-toggle">Usar Código de Descuento🏷️</button>
+      <div id="discountBox" class="discount-drawer">
+        <div class="field" style="margin-bottom:8px;"><label for="discountCode">Código</label><input id="discountCode" type="text" placeholder="Ingresa el código" /></div>
+        <button type="button" id="applyDiscountBtn" class="apply-btn">Aplicar</button>
+        <div id="discountStatus" class="discount-msg"></div>
+      </div>
+      <button type="submit" class="submit-order">Confirmar y pagar</button>
+    </form>
+
+    <aside class="summary-card">
+      <h2 class="section-title">Resumen de orden</h2>
+      <div id="itemsSummary" style="font-size:0.74rem; color:var(--muted); margin-bottom:16px;"></div>
+      <div class="summary-line"><span>Cantidad</span><strong id="sumQty">0</strong></div>
+      <div class="summary-line"><span>Subtotal</span><strong id="sumSubtotal">$0 MXN</strong></div>
+      <div class="summary-line"><span>Descuento</span><strong id="sumDiscount">-$0 MXN</strong></div>
+      <div class="summary-line"><span>Envío</span><strong id="sumShipping">$90 MXN</strong></div>
+      <div class="summary-final"><span>Total</span><span id="sumTotal">$0 MXN</span></div>
+    </aside>
   </main>
 
-  <!-- Pantalla de carga con puntos suspensivos apareciendo y desapareciendo -->
-  <div id="loadingOverlay" class="loading-overlay" aria-live="polite">
-    <div class="loading-text">
-      Procesando tu compra<span id="loadingDots" class="loading-dots">...</span>
-    </div>
+  <div id="loadingOverlay" class="loading-screen" aria-live="polite">
+    <div class="loading-label">Procesando tu compra<span id="loadingDots" class="loading-dots">...</span></div>
   </div>
 
   <script>
-    const DISCOUNT_CODES = {
-      dilMDkH4Ae: 0.10,
-      nXajxs9VmS: 0.10,
-      K1l3H4xjAm: 0.20,
-      "5IMjDHfGcP": 0.20,
-      YS3kvbdwvk: 0.20
-    };
-
+    const DISCOUNT_CODES = { dilMDkH4Ae: 0.10, nXajxs9VmS: 0.10, K1l3H4xjAm: 0.20, "5IMjDHfGcP": 0.20, YS3kvbdwvk: 0.20 };
     const cart = JSON.parse(localStorage.getItem("essence_cart") || "[]");
     const itemsSummary = document.getElementById("itemsSummary");
     const sumQty = document.getElementById("sumQty");
@@ -403,11 +150,18 @@
     const shippingSelect = document.getElementById("shippingType");
     const loadingOverlay = document.getElementById("loadingOverlay");
     const loadingDots = document.getElementById("loadingDots");
-    const confirmMsg = document.getElementById("confirmMsg");
 
     let activeDiscountRate = 0;
     let appliedCodeLabel = "";
     let dotFrame = 0;
+
+    document.querySelectorAll("a[href]").forEach((a) => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        document.body.classList.add("page-leaving");
+        setTimeout(() => { window.location.href = a.getAttribute("href"); }, 220);
+      });
+    });
 
     setInterval(() => {
       const frames = ["", ".", "..", "..."];
@@ -423,14 +177,12 @@
       const finalPrice = Math.max(0, subtotal - discountAmount + shippingCost);
 
       itemsSummary.innerHTML = cart.length
-        ? cart.map((i) => `<div>• ${i.qty}x ${i.name} (${i.size}) — $${i.price * i.qty} MXN</div>`).join("")
-        : `<div>Sin prendas en el carrito.</div>`;
+        ? cart.map((i) => `<div>${i.qty} &times; ${i.name} (${i.size}) — $${i.price * i.qty} MXN</div>`).join("")
+        : `<div>Sin artículos en el carrito.</div>`;
 
       sumQty.textContent = totalQty;
       sumSubtotal.textContent = `$${subtotal} MXN`;
-      sumDiscount.textContent = activeDiscountRate > 0
-        ? `-$${discountAmount} MXN (${Math.round(activeDiscountRate * 100)}% · ${appliedCodeLabel})`
-        : `-$0 MXN`;
+      sumDiscount.textContent = activeDiscountRate > 0 ? `-$${discountAmount} MXN (${Math.round(activeDiscountRate * 100)}% · ${appliedCodeLabel})` : `-$0 MXN`;
       sumShipping.textContent = `$${shippingCost} MXN`;
       sumTotal.textContent = `$${finalPrice} MXN`;
 
@@ -438,74 +190,52 @@
     }
 
     shippingSelect.addEventListener("change", calculateTotals);
-
-    const toggleDiscountBtn = document.getElementById("toggleDiscountBtn");
-    const discountBox = document.getElementById("discountBox");
-    const applyDiscountBtn = document.getElementById("applyDiscountBtn");
-    const discountCodeInput = document.getElementById("discountCode");
-    const discountStatus = document.getElementById("discountStatus");
-
-    toggleDiscountBtn.addEventListener("click", () => {
-      discountBox.classList.toggle("open");
-    });
-
-    applyDiscountBtn.addEventListener("click", () => {
-      const code = discountCodeInput.value.trim();
+    document.getElementById("toggleDiscountBtn").addEventListener("click", () => document.getElementById("discountBox").classList.toggle("open"));
+    document.getElementById("applyDiscountBtn").addEventListener("click", () => {
+      const code = document.getElementById("discountCode").value.trim();
+      const discountStatus = document.getElementById("discountStatus");
       if (Object.prototype.hasOwnProperty.call(DISCOUNT_CODES, code)) {
         activeDiscountRate = DISCOUNT_CODES[code];
         appliedCodeLabel = code;
-        discountStatus.style.color = "#15803d";
-        discountStatus.textContent = `Código aplicado: ${Math.round(activeDiscountRate * 100)}% de descuento.`;
+        discountStatus.style.color = "#141414";
+        discountStatus.textContent = `Descuento aplicado: ${Math.round(activeDiscountRate * 100)}%`;
       } else {
         activeDiscountRate = 0;
         appliedCodeLabel = "";
-        discountStatus.style.color = "#dc2626";
-        discountStatus.textContent = "Código de descuento no válido.";
+        discountStatus.style.color = "#b91c1c";
+        discountStatus.textContent = "Código inválido.";
       }
       calculateTotals();
     });
 
-    function saveOrderAndGoToOrders(paymentMethod) {
+    function saveOrderAndRedirect(paymentMethod) {
       const totals = calculateTotals();
       const orders = JSON.parse(localStorage.getItem("essence_orders") || "[]");
-      const summary = cart.length
-        ? cart.map((i) => `${i.qty}x ${i.name} (${i.size})`).join(", ")
-        : "1x CAMISA ESSENTIALS (M)";
-
+      const summary = cart.length ? cart.map((i) => `${i.qty}x ${i.name} (${i.size})`).join(", ") : "1x Camisa Essentials (M)";
       orders.push({
         summary,
         total: totals.finalPrice || 350,
         customer: document.getElementById("fullName").value.trim() || "Cliente Prueba",
         email: document.getElementById("email").value.trim() || "prueba@essencevault.local",
         postalCode: document.getElementById("postalCode").value.trim() || "54000",
-        city: document.getElementById("city").value.trim() || "Tlalnepantla",
+        city: document.getElementById("city").value.trim() || "Ciudad de México",
         paymentMethod,
         status: "Procesando"
       });
-
       localStorage.setItem("essence_orders", JSON.stringify(orders));
       localStorage.setItem("essence_cart", "[]");
-
-      setTimeout(() => {
-        window.location.href = "pedidos.html";
-      }, 2200);
+      setTimeout(() => { window.location.href = "pedidos.html"; }, 2000);
     }
 
-    // Botón automático de transferencia para pruebas
     document.getElementById("transferPayBtn").addEventListener("click", () => {
       loadingOverlay.classList.add("open");
-      saveOrderAndGoToOrders("Transferencia");
+      saveOrderAndRedirect("Transferencia");
     });
 
     document.getElementById("checkoutForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!cart.length) {
-        confirmMsg.textContent = "Agrega al menos una prenda en el carrito antes de completar.";
-        return;
-      }
-      confirmMsg.textContent = "";
       loadingOverlay.classList.add("open");
-      saveOrderAndGoToOrders("Tarjeta / Directo");
+      saveOrderAndRedirect("Directo");
     });
 
     calculateTotals();
