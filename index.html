@@ -56,7 +56,6 @@
       }
     }
 
-    /* Top Utility Bar */
     .utility-bar {
       max-width: 1440px;
       margin: 0 auto;
@@ -224,7 +223,6 @@
       transform: translateY(-10px);
     }
 
-    /* Popover Cuenta / Admin */
     .account-popover {
       position: absolute;
       right: 0;
@@ -277,7 +275,6 @@
       opacity: 0.6;
     }
 
-    /* Category Nav Row */
     .category-nav {
       max-width: 1440px;
       margin: 0 auto;
@@ -307,7 +304,6 @@
       opacity: 0.55;
     }
 
-    /* Banner de imagen PRODUCTOS.jpg */
     .image-banner-section {
       width: 100%;
       border-top: 1px solid var(--line);
@@ -336,7 +332,6 @@
       transform: scale(1.012);
     }
 
-    /* Franja de bienvenida debajo del banner */
     .welcome-sub-strip {
       background-color: var(--paper);
       border-bottom: 1px solid var(--line);
@@ -350,7 +345,6 @@
       transition: opacity 0.25s ease;
     }
 
-    /* Section Header & Grid */
     .store-section {
       max-width: 1440px;
       margin: 0 auto;
@@ -438,6 +432,7 @@
       position: absolute;
       top: 12px;
       left: 12px;
+      z-index: 2;
       background-color: #ffffff;
       border: 1px solid var(--line);
       color: var(--ink);
@@ -448,11 +443,14 @@
       text-transform: uppercase;
     }
 
-    .store-card-media svg {
+    .product-png-img {
+      width: 76%;
+      height: 76%;
+      object-fit: contain;
       transition: transform 0.35s ease;
     }
 
-    .store-card:hover .store-card-media svg {
+    .store-card:hover .product-png-img {
       transform: scale(1.04);
     }
 
@@ -460,6 +458,7 @@
       position: absolute;
       bottom: 12px;
       left: 50%;
+      z-index: 2;
       transform: translateX(-50%);
       background-color: rgba(255, 255, 255, 0.96);
       border: 1px solid var(--line);
@@ -516,7 +515,6 @@
       color: var(--ink);
     }
 
-    /* Footer minimalista de tienda */
     .store-footer {
       border-top: 1px solid var(--line);
       background-color: var(--paper);
@@ -659,11 +657,7 @@
       <article class="store-card" data-search="camisa essentials">
         <a href="producto.html?id=1" class="store-card-media" aria-label="Ver Camisa Essentials">
           <span class="edition-tag">PRIMER DROP</span>
-          <svg width="145" height="145" viewBox="0 0 120 120" fill="none" stroke="#141414" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M38 18c5 7 10 10 22 10s17-3 22-10l22 14-11 22-13-7v59H40V43l-13 7-11-22 22-14z" fill="#ffffff"/>
-            <path d="M38 18c5 7 10 10 22 10s17-3 22-10" />
-            <path d="M40 96h40" />
-          </svg>
+          <img src="images6.png" alt="Camisa Essentials" class="product-png-img" />
           <div class="card-quick-bar">
             <button id="quickAddBtn" type="button">🛒 AGREGAR</button>
             <span>•</span>
@@ -709,7 +703,6 @@
         } catch (_) {}
       }
 
-      // Fade out al cambiar de página
       document.querySelectorAll("a[href]").forEach((link) => {
         const href = link.getAttribute("href");
         if (!href || href.startsWith("#")) return;
@@ -722,7 +715,6 @@
         });
       });
 
-      // Rotación placeholder limpia (sin descuentos)
       const PLACEHOLDER_ROTATOR = [
         "PRIMER DROP",
         "NUEVO PRODUCTO",
@@ -741,7 +733,6 @@
         }, 200);
       }, 3600);
 
-      // Bienvenida debajo del banner
       const authLabel = document.getElementById("authLabel");
       const welcomeSubStrip = document.getElementById("welcomeSubStrip");
       const goAccountOrLoginBtn = document.getElementById("goAccountOrLoginBtn");
@@ -806,7 +797,6 @@
         });
       }
 
-      // Buscador con fade
       const searchInput = document.getElementById("searchInput");
       const storeCard = document.querySelector(".store-card");
       if (searchInput && storeCard) {
@@ -828,7 +818,6 @@
         });
       }
 
-      // Carrito, pedidos y animación +1
       const cartCountEl = document.getElementById("cartCount");
       const cartSubtotalHeader = document.getElementById("cartSubtotalHeader");
       const ordersCountEl = document.getElementById("ordersCount");
