@@ -10,8 +10,8 @@
   <style>
     :root {
       --bg: #ffffff;
-      --paper: #f6f4f0;
-      --warm: #ebe7e0;
+      --paper: #f8f6f2;
+      --warm: #efece6;
       --ink: #141414;
       --muted: #6c6861;
       --accent-red: #c81e1e;
@@ -30,7 +30,26 @@
       background-color: var(--bg);
       color: var(--ink);
       min-height: 100vh;
+      opacity: 1;
+      transition: opacity 0.3s ease;
       -webkit-font-smoothing: antialiased;
+    }
+
+    body.page-leaving {
+      opacity: 0;
+    }
+
+    .fade-section {
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeUpIn 0.45s ease forwards;
+    }
+
+    @keyframes fadeUpIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* Top Utility Bar */
@@ -63,7 +82,7 @@
       text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
-      transition: background-color 0.2s ease;
+      transition: background-color 0.2s ease, opacity 0.2s ease;
     }
 
     .btn-dark-pill:hover {
@@ -98,6 +117,11 @@
       text-decoration: none;
       text-align: center;
       white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+
+    .brand-center:hover {
+      opacity: 0.7;
     }
 
     .utility-right {
@@ -121,6 +145,7 @@
       align-items: center;
       gap: 5px;
       white-space: nowrap;
+      transition: opacity 0.2s ease;
     }
 
     .auth-trigger:hover {
@@ -144,20 +169,56 @@
       border-bottom-color: var(--ink);
     }
 
-    .cart-total-link {
-      color: var(--ink);
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
+    .cart-action-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .cart-pill-btn {
+      background-color: var(--ink);
+      color: #ffffff;
+      border: 1px solid var(--ink);
+      padding: 6px 12px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       white-space: nowrap;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .cart-pill-btn:hover {
+      opacity: 0.88;
+    }
+
+    .plus-one-badge {
+      position: absolute;
+      top: -16px;
+      right: 2px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--accent-red);
+      opacity: 0;
+      transform: translateY(4px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.45s ease;
+    }
+
+    .plus-one-badge.pop {
+      opacity: 1;
+      transform: translateY(-10px);
     }
 
     /* Popover Cuenta / Admin */
     .account-popover {
       position: absolute;
       right: 0;
-      top: 34px;
+      top: 38px;
       width: 215px;
       background-color: #ffffff;
       border: 1px solid var(--ink);
@@ -199,6 +260,7 @@
       text-transform: uppercase;
       color: var(--ink);
       cursor: pointer;
+      transition: opacity 0.2s ease;
     }
 
     .popover-btn:hover {
@@ -228,14 +290,14 @@
       text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.25s ease;
     }
 
     .category-link:hover {
       opacity: 0.55;
     }
 
-    /* Hero Banner Estilo Editorial */
+    /* Hero Banner */
     .hero-banner {
       background: linear-gradient(110deg, #eae7e1 0%, #dcd7ce 52%, #cbc5ba 100%);
       border-top: 1px solid var(--line);
@@ -280,6 +342,7 @@
       text-transform: uppercase;
       color: #222222;
       margin-bottom: 24px;
+      transition: opacity 0.25s ease;
     }
 
     .hero-cta {
@@ -330,7 +393,7 @@
       color: var(--muted);
     }
 
-    /* Section Header Estilo Tienda */
+    /* Section Header & Grid */
     .store-section {
       max-width: 1440px;
       margin: 0 auto;
@@ -368,7 +431,6 @@
       background-color: var(--ink);
     }
 
-    /* 4-Column Store Grid */
     .store-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -379,6 +441,13 @@
       background-color: #ffffff;
       display: flex;
       flex-direction: column;
+      opacity: 1;
+      transition: opacity 0.25s ease;
+    }
+
+    .store-card.is-hidden {
+      opacity: 0;
+      pointer-events: none;
     }
 
     .store-card-media {
@@ -407,7 +476,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      letter-spacing: 0.02em;
     }
 
     .store-card-media svg {
@@ -526,7 +594,7 @@
 </head>
 <body>
 
-  <div class="utility-bar">
+  <div class="utility-bar fade-section">
     <div class="utility-left">
       <a href="cuenta.html" class="btn-dark-pill">CONTÁCTANOS</a>
       <a href="pedidos.html" class="btn-outline-box">RASTREAR PEDIDO (<span id="ordersCount">0</span>)</a>
@@ -540,7 +608,11 @@
         <span id="authLabel">¡BIENVENIDO!</span>
       </button>
       <input id="searchInput" type="text" class="mini-search" placeholder="Buscar..." aria-label="Buscar" />
-      <a href="carrito.html" class="cart-total-link">🛒 $<span id="cartSubtotalHeader">0.00</span> MXN (<span id="cartCount">0</span>)</a>
+
+      <div class="cart-action-wrap">
+        <span id="plusOneBadge" class="plus-one-badge">+1</span>
+        <a href="carrito.html" class="cart-pill-btn">🛒 $<span id="cartSubtotalHeader">0.00</span> MXN (<span id="cartCount">0</span>)</a>
+      </div>
 
       <div id="accountPopover" class="account-popover" role="menu">
         <div class="popover-title">Cuenta y Opciones</div>
@@ -550,7 +622,7 @@
     </div>
   </div>
 
-  <nav class="category-nav" aria-label="Categorías">
+  <nav class="category-nav fade-section" aria-label="Categorías">
     <a href="#catalogo" class="category-link">SHOP</a>
     <a href="producto.html?id=1" class="category-link">CAMISA ESSENTIALS</a>
     <span id="rotatorCategory" class="category-link">DESCUENTO X</span>
@@ -559,21 +631,21 @@
     <a href="pedidos.html" class="category-link">MIS PEDIDOS</a>
   </nav>
 
-  <section class="hero-banner">
+  <section class="hero-banner fade-section">
     <div>
       <p id="welcomeHeroLine" class="hero-kicker">TIENDA OFICIAL • MÉXICO</p>
       <h1 class="hero-headline">
         ESSENCE VAULT<br />
         <span class="red-line">DROP SALE</span>
       </h1>
-      <p id="rotatorSubline" class="hero-sub">HASTA X% DE DESCUENTO • STOCK LIMITADO</p>
+      <p id="rotatorSubline" class="hero-sub">DESCUENTO X • EDICIÓN PLACEHOLDER</p>
       <a href="producto.html?id=1" class="hero-cta">COMPRAR AHORA</a>
       <p class="hero-trust">ENVÍO A TODO EL MUNDO • PAGO SEGURO</p>
     </div>
 
     <div class="hero-editorial-visual">
       <svg width="210" height="210" viewBox="0 0 120 120" fill="none" stroke="#141414" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M38 18c5 7 10 10 22 10s17-3 22-10l22 14-11 22-13-7v59H40V43l-13 7-11-22 22-14z" fill="#f6f4f0"/>
+        <path d="M38 18c5 7 10 10 22 10s17-3 22-10l22 14-11 22-13-7v59H40V43l-13 7-11-22 22-14z" fill="#f8f6f2"/>
         <path d="M38 18c5 7 10 10 22 10s17-3 22-10" />
         <path d="M40 96h40" />
       </svg>
@@ -581,7 +653,7 @@
     </div>
   </section>
 
-  <main id="catalogo" class="store-section">
+  <main id="catalogo" class="store-section fade-section">
     <div class="store-section-head">
       <h2 class="store-section-title">ESSENCE VAULT MÉXICO</h2>
       <a href="producto.html?id=1" class="brown-cta-btn">COMPRAR AHORA</a>
@@ -633,7 +705,20 @@
         } catch (_) {}
       }
 
-      // Rotación placeholder tipo "Nuevo producto" / "Descuento X"
+      // Fade out al navegar entre páginas internas
+      document.querySelectorAll("a[href]").forEach((link) => {
+        const href = link.getAttribute("href");
+        if (!href || href.startsWith("#")) return;
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          document.body.classList.add("page-leaving");
+          setTimeout(() => {
+            window.location.href = href;
+          }, 220);
+        });
+      });
+
+      // Rotación placeholder con fade
       const PLACEHOLDER_ROTATOR = [
         "DESCUENTO X",
         "NUEVO PRODUCTO",
@@ -644,13 +729,23 @@
       let rotIdx = 0;
 
       setInterval(() => {
-        rotIdx = (rotIdx + 1) % PLACEHOLDER_ROTATOR.length;
-        const current = PLACEHOLDER_ROTATOR[rotIdx];
-        if (rotatorCategory) rotatorCategory.textContent = current;
-        if (rotatorSubline) rotatorSubline.textContent = `${current} • EDICIÓN PLACEHOLDER`;
+        if (rotatorCategory) rotatorCategory.style.opacity = "0";
+        if (rotatorSubline) rotatorSubline.style.opacity = "0";
+        setTimeout(() => {
+          rotIdx = (rotIdx + 1) % PLACEHOLDER_ROTATOR.length;
+          const current = PLACEHOLDER_ROTATOR[rotIdx];
+          if (rotatorCategory) {
+            rotatorCategory.textContent = current;
+            rotatorCategory.style.opacity = "1";
+          }
+          if (rotatorSubline) {
+            rotatorSubline.textContent = `${current} • EDICIÓN PLACEHOLDER`;
+            rotatorSubline.style.opacity = "1";
+          }
+        }, 200);
       }, 3600);
 
-      // Sesión en cabecera
+      // Sesión
       const authLabel = document.getElementById("authLabel");
       const welcomeHeroLine = document.getElementById("welcomeHeroLine");
       const goAccountOrLoginBtn = document.getElementById("goAccountOrLoginBtn");
@@ -676,7 +771,6 @@
         if (e.key === "essence_active_session") refreshSession();
       });
 
-      // Popover de cuenta/admin
       const authTriggerBtn = document.getElementById("authTriggerBtn");
       const accountPopover = document.getElementById("accountPopover");
       const goAdminBtn = document.getElementById("goAdminBtn");
@@ -697,32 +791,55 @@
       if (goAccountOrLoginBtn) {
         goAccountOrLoginBtn.addEventListener("click", () => {
           const s = safeReadJSON("essence_active_session", null);
-          window.location.href = s && s.username ? "cuenta.html" : "iniciodesesion.html";
+          const target = s && s.username ? "cuenta.html" : "iniciodesesion.html";
+          document.body.classList.add("page-leaving");
+          setTimeout(() => { window.location.href = target; }, 220);
         });
       }
 
       if (goAdminBtn) {
         goAdminBtn.addEventListener("click", () => {
-          window.location.href = "admin.html";
+          document.body.classList.add("page-leaving");
+          setTimeout(() => { window.location.href = "admin.html"; }, 220);
         });
       }
 
-      // Buscador
+      // Buscador con fade
       const searchInput = document.getElementById("searchInput");
       const storeCard = document.querySelector(".store-card");
       if (searchInput && storeCard) {
         searchInput.addEventListener("input", (e) => {
           const q = e.target.value.trim().toLowerCase();
           const target = storeCard.dataset.search || "";
-          storeCard.style.display = target.includes(q) ? "flex" : "none";
+          const match = target.includes(q);
+          if (match) {
+            storeCard.style.display = "flex";
+            requestAnimationFrame(() => storeCard.classList.remove("is-hidden"));
+          } else {
+            storeCard.classList.add("is-hidden");
+            setTimeout(() => {
+              if (storeCard.classList.contains("is-hidden")) {
+                storeCard.style.display = "none";
+              }
+            }, 240);
+          }
         });
       }
 
-      // Carrito y pedidos
+      // Carrito, pedidos y animación +1
       const cartCountEl = document.getElementById("cartCount");
       const cartSubtotalHeader = document.getElementById("cartSubtotalHeader");
       const ordersCountEl = document.getElementById("ordersCount");
       const toastMsg = document.getElementById("toastMsg");
+      const plusOneBadge = document.getElementById("plusOneBadge");
+
+      function triggerPlusOne() {
+        if (!plusOneBadge) return;
+        plusOneBadge.classList.remove("pop");
+        void plusOneBadge.offsetWidth;
+        plusOneBadge.classList.add("pop");
+        setTimeout(() => plusOneBadge.classList.remove("pop"), 650);
+      }
 
       function syncCounters() {
         const rawCart = safeReadJSON("essence_cart", []);
@@ -756,6 +873,7 @@
           }
           safeWriteJSON("essence_cart", cart);
           syncCounters();
+          triggerPlusOne();
           if (toastMsg) {
             toastMsg.classList.add("show");
             setTimeout(() => toastMsg.classList.remove("show"), 1800);
