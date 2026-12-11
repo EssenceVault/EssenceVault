@@ -34,9 +34,7 @@
       animation: viewIn 0.42s ease forwards;
     }
 
-    @keyframes viewIn {
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes viewIn { to { opacity: 1; transform: translateY(0); } }
 
     .header {
       border-bottom: 1px solid var(--line);
@@ -107,6 +105,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 6px;
+    }
+
+    .item-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
     .item-name { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 4px; }
@@ -196,9 +201,7 @@
               <div class="bag-item">
                 <div class="item-left">
                   <div class="item-thumb">
-                    <svg width="38" height="38" viewBox="0 0 120 120" fill="none" stroke="#141414" stroke-width="1.6">
-                      <path d="M38 18c5 7 10 10 22 10s17-3 22-10l22 14-11 22-13-7v59H40V43l-13 7-11-22 22-14z" fill="#ffffff"/>
-                    </svg>
+                    <img src="${item.image || "images6.png"}" alt="${item.name}" />
                   </div>
                   <div>
                     <div class="item-name">${item.name}</div>
