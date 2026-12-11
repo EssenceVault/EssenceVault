@@ -132,7 +132,14 @@
       align-items: center;
       justify-content: center;
       gap: 16px;
+      padding: 28px;
       position: relative;
+    }
+
+    .pdp-product-img {
+      width: 78%;
+      height: 78%;
+      object-fit: contain;
     }
 
     .gallery-caption {
@@ -143,7 +150,6 @@
       color: var(--muted);
     }
 
-    /* Emoji de carrito con fade in y fade out en producto.html */
     .cart-emoji-float {
       position: fixed;
       top: 50%;
@@ -346,6 +352,7 @@
         id: 1,
         name: "Camisa Essentials",
         price: 350,
+        image: "images6.png",
         description:
           "Algodón pesado de alto gramaje con corte boxy relajado, hombros caídos y cuello acanalado reforzado. Solo talla M disponible en este lote."
       }
@@ -398,11 +405,7 @@
     } else {
       pdpContainer.innerHTML = `
         <div class="gallery-box">
-          <svg width="200" height="200" viewBox="0 0 120 120" fill="none" stroke="#141414" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M38 18c5 7 10 10 22 10s17-3 22-10l22 14-11 22-13-7v59H40V43l-13 7-11-22 22-14z" fill="#ffffff"/>
-            <path d="M38 18c5 7 10 10 22 10s17-3 22-10" />
-            <path d="M40 96h40" />
-          </svg>
+          <img src="${product.image}" alt="${product.name}" class="pdp-product-img" />
           <span class="gallery-caption">Ref. EV-00${product.id} • Solo Talla M</span>
         </div>
 
@@ -464,6 +467,7 @@
             id: product.id,
             name: product.name,
             price: product.price,
+            image: product.image,
             size: "M",
             qty
           });
