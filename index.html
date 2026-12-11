@@ -31,7 +31,7 @@
       color: var(--ink);
       min-height: 100vh;
       opacity: 1;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.28s ease;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -128,7 +128,7 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 16px;
+      gap: 14px;
       position: relative;
     }
 
@@ -173,6 +173,7 @@
       position: relative;
       display: inline-flex;
       align-items: center;
+      margin-left: 2px;
     }
 
     .cart-pill-btn {
@@ -297,100 +298,47 @@
       opacity: 0.55;
     }
 
-    /* Hero Banner */
-    .hero-banner {
-      background: linear-gradient(110deg, #eae7e1 0%, #dcd7ce 52%, #cbc5ba 100%);
+    /* Banner de imagen PRODUCTOS.jpg */
+    .image-banner-section {
+      width: 100%;
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      padding: 58px 8% 64px;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      align-items: center;
-      gap: 36px;
+      background-color: #2f3a4a;
+      overflow: hidden;
     }
 
-    .hero-kicker {
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #2c2a27;
-      margin-bottom: 14px;
-    }
-
-    .hero-headline {
-      font-size: clamp(2.1rem, 4.4vw, 3.55rem);
-      font-weight: 800;
-      line-height: 1.06;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin-bottom: 16px;
-    }
-
-    .hero-headline .red-line {
-      display: inline-block;
-      color: var(--accent-red);
-      border-bottom: 3px solid var(--accent-red);
-      padding-bottom: 4px;
-    }
-
-    .hero-sub {
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #222222;
-      margin-bottom: 24px;
-      transition: opacity 0.25s ease;
-    }
-
-    .hero-cta {
-      display: inline-block;
-      background-color: var(--ink);
-      color: #ffffff;
+    .image-banner-link {
+      display: block;
+      width: 100%;
       text-decoration: none;
-      padding: 13px 28px;
-      font-size: 0.72rem;
+    }
+
+    .banner-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 540px;
+      object-fit: cover;
+      opacity: 1;
+      transition: opacity 0.35s ease, transform 0.5s ease;
+    }
+
+    .image-banner-link:hover .banner-img {
+      transform: scale(1.01);
+    }
+
+    /* Franja de bienvenida movida debajo del banner */
+    .welcome-sub-strip {
+      background-color: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 11px 24px;
+      text-align: center;
+      font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      margin-bottom: 22px;
-      transition: opacity 0.2s ease;
-    }
-
-    .hero-cta:hover {
-      opacity: 0.86;
-    }
-
-    .hero-trust {
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #2b2926;
-    }
-
-    .hero-editorial-visual {
-      min-height: 320px;
-      background-color: #d5d0c6;
-      border: 1px solid #c5bfb4;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 28px;
-      position: relative;
-    }
-
-    .hero-editorial-label {
-      position: absolute;
-      bottom: 14px;
-      right: 16px;
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--muted);
+      color: var(--ink);
+      transition: opacity 0.25s ease;
     }
 
     /* Section Header & Grid */
@@ -507,382 +455,4 @@
       background: none;
       border: none;
       color: var(--ink);
-      font-size: 0.66rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      cursor: pointer;
-    }
-
-    .store-card-title {
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: #2b2926;
-      text-align: center;
-      text-decoration: none;
-      margin-bottom: 6px;
-      line-height: 1.4;
-    }
-
-    .store-card-prices {
-      text-align: center;
-      font-size: 0.72rem;
-    }
-
-    .price-old {
-      color: #9e9a93;
-      text-decoration: line-through;
-      margin-right: 6px;
-    }
-
-    .price-now {
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    .toast-msg {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background-color: var(--ink);
-      color: #ffffff;
-      padding: 11px 18px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 150;
-    }
-
-    .toast-msg.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 1024px) {
-      .store-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .hero-banner {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .utility-bar {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding: 12px 16px;
-      }
-      .utility-left,
-      .utility-right {
-        justify-content: center;
-        flex-wrap: wrap;
-      }
-      .store-grid {
-        grid-template-columns: 1fr;
-      }
-      .store-section {
-        padding: 32px 16px 60px;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <div class="utility-bar fade-section">
-    <div class="utility-left">
-      <a href="cuenta.html" class="btn-dark-pill">CONTÁCTANOS</a>
-      <a href="pedidos.html" class="btn-outline-box">RASTREAR PEDIDO (<span id="ordersCount">0</span>)</a>
-    </div>
-
-    <a href="index.html" class="brand-center">ESSENCE VAULT</a>
-
-    <div class="utility-right">
-      <button id="authTriggerBtn" type="button" class="auth-trigger">
-        <span>👤</span>
-        <span id="authLabel">¡BIENVENIDO!</span>
-      </button>
-      <input id="searchInput" type="text" class="mini-search" placeholder="Buscar..." aria-label="Buscar" />
-
-      <div class="cart-action-wrap">
-        <span id="plusOneBadge" class="plus-one-badge">+1</span>
-        <a href="carrito.html" class="cart-pill-btn">🛒 $<span id="cartSubtotalHeader">0.00</span> MXN (<span id="cartCount">0</span>)</a>
-      </div>
-
-      <div id="accountPopover" class="account-popover" role="menu">
-        <div class="popover-title">Cuenta y Opciones</div>
-        <button id="goAccountOrLoginBtn" type="button" class="popover-btn">Iniciar sesión / Crear</button>
-        <button id="goAdminBtn" type="button" class="popover-btn">Admin</button>
-      </div>
-    </div>
-  </div>
-
-  <nav class="category-nav fade-section" aria-label="Categorías">
-    <a href="#catalogo" class="category-link">SHOP</a>
-    <a href="producto.html?id=1" class="category-link">CAMISA ESSENTIALS</a>
-    <span id="rotatorCategory" class="category-link">DESCUENTO X</span>
-    <span class="category-link">NUEVO PRODUCTO</span>
-    <a href="carrito.html" class="category-link">MI CARRITO</a>
-    <a href="pedidos.html" class="category-link">MIS PEDIDOS</a>
-  </nav>
-
-  <section class="hero-banner fade-section">
-    <div>
-      <p id="welcomeHeroLine" class="hero-kicker">TIENDA OFICIAL • MÉXICO</p>
-      <h1 class="hero-headline">
-        ESSENCE VAULT<br />
-        <span class="red-line">DROP SALE</span>
-      </h1>
-      <p id="rotatorSubline" class="hero-sub">DESCUENTO X • EDICIÓN PLACEHOLDER</p>
-      <a href="producto.html?id=1" class="hero-cta">COMPRAR AHORA</a>
-      <p class="hero-trust">ENVÍO A TODO EL MUNDO • PAGO SEGURO</p>
-    </div>
-
-    <div class="hero-editorial-visual">
-      <svg width="210" height="210" viewBox="0 0 120 120" fill="none" stroke="#141414" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M38 18c5 7 10 10 22 10s17-3 22-10l22 14-11 22-13-7v59H40V43l-13 7-11-22 22-14z" fill="#f8f6f2"/>
-        <path d="M38 18c5 7 10 10 22 10s17-3 22-10" />
-        <path d="M40 96h40" />
-      </svg>
-      <span class="hero-editorial-label">ESSENCE VAULT • CORE</span>
-    </div>
-  </section>
-
-  <main id="catalogo" class="store-section fade-section">
-    <div class="store-section-head">
-      <h2 class="store-section-title">ESSENCE VAULT MÉXICO</h2>
-      <a href="producto.html?id=1" class="brown-cta-btn">COMPRAR AHORA</a>
-    </div>
-
-    <div id="storeGrid" class="store-grid">
-      <article class="store-card" data-search="camisa essentials">
-        <a href="producto.html?id=1" class="store-card-media" aria-label="Ver Camisa Essentials">
-          <span class="discount-circle">-X%</span>
-          <svg width="145" height="145" viewBox="0 0 120 120" fill="none" stroke="#141414" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M38 18c5 7 10 10 22 10s17-3 22-10l22 14-11 22-13-7v59H40V43l-13 7-11-22 22-14z" fill="#ffffff"/>
-            <path d="M38 18c5 7 10 10 22 10s17-3 22-10" />
-            <path d="M40 96h40" />
-          </svg>
-          <div class="card-quick-bar">
-            <button id="quickAddBtn" type="button">🛒 AGREGAR</button>
-            <span>•</span>
-            <a href="producto.html?id=1" style="color:inherit; text-decoration:none;">VER</a>
-          </div>
-        </a>
-
-        <a href="producto.html?id=1" class="store-card-title">Camisa Essentials Boxy Fit</a>
-        <div class="store-card-prices">
-          <span class="price-old">$450.00 MXN</span>
-          <span class="price-now">$350.00 MXN</span>
-        </div>
-      </article>
-    </div>
-  </main>
-
-  <div id="toastMsg" class="toast-msg">AGREGADO AL CARRITO</div>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      function safeReadJSON(key, fallback) {
-        try {
-          const raw = window.localStorage.getItem(key);
-          if (!raw) return fallback;
-          const parsed = JSON.parse(raw);
-          return parsed ?? fallback;
-        } catch (_) {
-          return fallback;
-        }
-      }
-
-      function safeWriteJSON(key, value) {
-        try {
-          window.localStorage.setItem(key, JSON.stringify(value));
-        } catch (_) {}
-      }
-
-      // Fade out al navegar entre páginas internas
-      document.querySelectorAll("a[href]").forEach((link) => {
-        const href = link.getAttribute("href");
-        if (!href || href.startsWith("#")) return;
-        link.addEventListener("click", (e) => {
-          e.preventDefault();
-          document.body.classList.add("page-leaving");
-          setTimeout(() => {
-            window.location.href = href;
-          }, 220);
-        });
-      });
-
-      // Rotación placeholder con fade
-      const PLACEHOLDER_ROTATOR = [
-        "DESCUENTO X",
-        "NUEVO PRODUCTO",
-        "ANUNCIO PLACEHOLDER"
-      ];
-      const rotatorCategory = document.getElementById("rotatorCategory");
-      const rotatorSubline = document.getElementById("rotatorSubline");
-      let rotIdx = 0;
-
-      setInterval(() => {
-        if (rotatorCategory) rotatorCategory.style.opacity = "0";
-        if (rotatorSubline) rotatorSubline.style.opacity = "0";
-        setTimeout(() => {
-          rotIdx = (rotIdx + 1) % PLACEHOLDER_ROTATOR.length;
-          const current = PLACEHOLDER_ROTATOR[rotIdx];
-          if (rotatorCategory) {
-            rotatorCategory.textContent = current;
-            rotatorCategory.style.opacity = "1";
-          }
-          if (rotatorSubline) {
-            rotatorSubline.textContent = `${current} • EDICIÓN PLACEHOLDER`;
-            rotatorSubline.style.opacity = "1";
-          }
-        }, 200);
-      }, 3600);
-
-      // Sesión
-      const authLabel = document.getElementById("authLabel");
-      const welcomeHeroLine = document.getElementById("welcomeHeroLine");
-      const goAccountOrLoginBtn = document.getElementById("goAccountOrLoginBtn");
-
-      function refreshSession() {
-        const session = safeReadJSON("essence_active_session", null);
-        if (session && typeof session === "object" && session.username) {
-          const clean = String(session.username).replace(/^@/, "").trim();
-          if (clean) {
-            if (authLabel) authLabel.textContent = `@${clean}`;
-            if (welcomeHeroLine) welcomeHeroLine.textContent = `BIENVENIDO A ESSENCE VAULT • @${clean.toUpperCase()}`;
-            if (goAccountOrLoginBtn) goAccountOrLoginBtn.textContent = "Mi cuenta";
-            return;
-          }
-        }
-        if (authLabel) authLabel.textContent = "¡BIENVENIDO!";
-        if (welcomeHeroLine) welcomeHeroLine.textContent = "¡BIENVENIDO! • TIENDA OFICIAL MÉXICO";
-        if (goAccountOrLoginBtn) goAccountOrLoginBtn.textContent = "Iniciar sesión / Crear";
-      }
-
-      refreshSession();
-      window.addEventListener("storage", (e) => {
-        if (e.key === "essence_active_session") refreshSession();
-      });
-
-      const authTriggerBtn = document.getElementById("authTriggerBtn");
-      const accountPopover = document.getElementById("accountPopover");
-      const goAdminBtn = document.getElementById("goAdminBtn");
-
-      if (authTriggerBtn && accountPopover) {
-        authTriggerBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          accountPopover.classList.toggle("open");
-        });
-
-        document.addEventListener("click", (e) => {
-          if (!accountPopover.contains(e.target) && e.target !== authTriggerBtn) {
-            accountPopover.classList.remove("open");
-          }
-        });
-      }
-
-      if (goAccountOrLoginBtn) {
-        goAccountOrLoginBtn.addEventListener("click", () => {
-          const s = safeReadJSON("essence_active_session", null);
-          const target = s && s.username ? "cuenta.html" : "iniciodesesion.html";
-          document.body.classList.add("page-leaving");
-          setTimeout(() => { window.location.href = target; }, 220);
-        });
-      }
-
-      if (goAdminBtn) {
-        goAdminBtn.addEventListener("click", () => {
-          document.body.classList.add("page-leaving");
-          setTimeout(() => { window.location.href = "admin.html"; }, 220);
-        });
-      }
-
-      // Buscador con fade
-      const searchInput = document.getElementById("searchInput");
-      const storeCard = document.querySelector(".store-card");
-      if (searchInput && storeCard) {
-        searchInput.addEventListener("input", (e) => {
-          const q = e.target.value.trim().toLowerCase();
-          const target = storeCard.dataset.search || "";
-          const match = target.includes(q);
-          if (match) {
-            storeCard.style.display = "flex";
-            requestAnimationFrame(() => storeCard.classList.remove("is-hidden"));
-          } else {
-            storeCard.classList.add("is-hidden");
-            setTimeout(() => {
-              if (storeCard.classList.contains("is-hidden")) {
-                storeCard.style.display = "none";
-              }
-            }, 240);
-          }
-        });
-      }
-
-      // Carrito, pedidos y animación +1
-      const cartCountEl = document.getElementById("cartCount");
-      const cartSubtotalHeader = document.getElementById("cartSubtotalHeader");
-      const ordersCountEl = document.getElementById("ordersCount");
-      const toastMsg = document.getElementById("toastMsg");
-      const plusOneBadge = document.getElementById("plusOneBadge");
-
-      function triggerPlusOne() {
-        if (!plusOneBadge) return;
-        plusOneBadge.classList.remove("pop");
-        void plusOneBadge.offsetWidth;
-        plusOneBadge.classList.add("pop");
-        setTimeout(() => plusOneBadge.classList.remove("pop"), 650);
-      }
-
-      function syncCounters() {
-        const rawCart = safeReadJSON("essence_cart", []);
-        const cart = Array.isArray(rawCart) ? rawCart : [];
-        const totalQty = cart.reduce((sum, item) => sum + (Number(item && item.qty) || 1), 0);
-        const totalMoney = cart.reduce(
-          (sum, item) => sum + (Number(item && item.price) || 350) * (Number(item && item.qty) || 1),
-          0
-        );
-
-        if (cartCountEl) cartCountEl.textContent = String(totalQty);
-        if (cartSubtotalHeader) cartSubtotalHeader.textContent = totalMoney.toFixed(2);
-
-        const rawOrders = safeReadJSON("essence_orders", []);
-        const orders = Array.isArray(rawOrders) ? rawOrders : [];
-        if (ordersCountEl) ordersCountEl.textContent = String(orders.length);
-      }
-
-      const quickAddBtn = document.getElementById("quickAddBtn");
-      if (quickAddBtn) {
-        quickAddBtn.addEventListener("click", (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          const rawCart = safeReadJSON("essence_cart", []);
-          const cart = Array.isArray(rawCart) ? rawCart : [];
-          const found = cart.find((item) => item && item.id === 1 && item.size === "M");
-          if (found) {
-            found.qty = (Number(found.qty) || 1) + 1;
-          } else {
-            cart.push({ id: 1, name: "Camisa Essentials", price: 350, size: "M", qty: 1 });
-          }
-          safeWriteJSON("essence_cart", cart);
-          syncCounters();
-          triggerPlusOne();
-          if (toastMsg) {
-            toastMsg.classList.add("show");
-            setTimeout(() => toastMsg.classList.remove("show"), 1800);
-          }
-        });
-      }
-
-      syncCounters();
-    });
-  </script>
-</body>
-</html>
+      font-size: 0.66
